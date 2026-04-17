@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>シャッフルテスト</title>
+<link href="index.css" rel="stylesheet">
+<script src="shuffle_test.js"></script>
+<script src="shuffle_algorithms.js"></script>
+<script src="rng_algorithms.js"></script>
+</head>
+<body>
+<h1>シャッフルテスト</h1>
+
+<h2>条件設定</h2>
+<div class="paramWrapper">
+<div class="paramLabel">要素数：</div>
+<div class="paramArea"><input id="numElementsInput" type="number" value="64" min="1" size="8"></div>
+<div class="paramLabel">試行回数：</div>
+<div class="paramArea"><input id="numRunInput" type="number" value="131072" min="1" size="8"></div>
+<div class="paramLabel">アルゴリズム：</div>
+<div class="paramArea"><select id="algorithmSelect"></select></div>
+<div class="paramLabel">乱数生成器：</div>
+<div class="paramArea"><select id="rngSelect"></select></div>
+</div>
+<p>
+<button id="runButton" type="button">実行！</button>
+</p>
+
+<h2>実行結果</h2>
+
+<h3>概要</h3>
+<div class="paramWrapper">
+<div class="paramLabel">最大：</div>
+<div class="paramArea"><span id="resultMaxArea"></span></div>
+<div class="paramLabel">最小：</div>
+<div class="paramArea"><span id="resultMinArea"></span></div>
+<div class="paramLabel">標準偏差：</div>
+<div class="paramArea"><span id="resultStddevArea"></span></div>
+<div class="paramLabel">計算時間：</div>
+<div class="paramArea"><span id="resultTimeArea"></span></div>
+</div>
+
+<h3>生データ</h3>
+<p>
+行が各要素の初期位置に、列がその要素がシャッフル後にどこに行ったかに対応します。
+</p>
+<p>
+<textarea id="rawResultArea" rows="5" cols="80" readonly></textarea>
+</p>
+
+<h3>ヒートマップ</h3>
+<p>
+セルサイズ：<input id="heatMapCellSizeArea" type="number" value="8" min="1" size="8"> px
+<p>
+<canvas id="heatMapCanvas" width="1" height="1"></canvas>
+</p>
+
+</body>
+</html>
